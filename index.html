@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#17231f">
+    <meta name="description" content="Your personal guide to thoughtful cocktails, your home bar, and better mixing.">
+    <title>Mixology Lab — Your Personal AI Bartender</title>
+    <link rel="apple-touch-icon" href="artwork/app-icon.svg">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" data-page="discover" aria-label="Mixology Lab home">
+          <span class="brand-mark" aria-hidden="true">M<span>.</span></span>
+          <span class="brand-name">MIXOLOGY<span>LAB</span></span>
+        </a>
+        <div class="side-label">YOUR STUDIO</div>
+        <nav class="side-nav">
+          <button class="nav-link active" data-page="discover"><span class="nav-icon">⌂</span> Discover</button>
+          <button class="nav-link" data-page="mybar"><span class="nav-icon">▤</span> My bar <span class="nav-count" id="bar-count">0</span></button>
+          <button class="nav-link" data-page="saved"><span class="nav-icon">♡</span> Saved recipes</button>
+          <button class="nav-link" data-page="techniques"><span class="nav-icon">✳</span> Techniques</button>
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-icon">✦</span>
+          <p>Good drinks start<br>with good ingredients.</p>
+          <span class="note-small">YOUR BAR, YOUR RULES</span>
+        </div>
+        <div class="profile-mini">
+          <span class="avatar">ML</span>
+          <span><strong>Home bartender</strong><small>PERSONAL STUDIO</small></span>
+          <span class="more-dots">···</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>YOUR STUDIO</span><span class="crumb-slash">/</span><strong id="current-page-label">DISCOVER</strong></div>
+          <div class="top-actions">
+            <span class="offline-label"><i></i> YOUR BAR, OFFLINE-READY</span>
+            <button class="icon-button search-shortcut" id="focus-search" aria-label="Focus search">⌕</button>
+            <span class="top-avatar">ML</span>
+          </div>
+        </header>
+
+        <section class="page-section active" id="page-discover">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> MONDAY, YOUR WAY</p>
+              <h1>Make something<br><em>worth savoring.</em></h1>
+              <p class="intro">A little inspiration for whatever's in your glass tonight.</p>
+            </div>
+            <div class="welcome-decoration" aria-hidden="true"><span>✳</span><small>EST. AT<br>YOUR BAR</small></div>
+          </div>
+
+          <section class="feature-card" aria-label="Featured cocktail">
+            <img class="feature-image" src="artwork/gold-rush.svg" alt="Amber Gold Rush cocktail illustration">
+            <div class="feature-shade"></div>
+            <div class="feature-content">
+              <span class="feature-tag"><span>✦</span> TONIGHT'S PICK</span>
+              <h2>The<br>Gold Rush</h2>
+              <p>Bourbon, honey, lemon. A modern classic<br>with a softer side.</p>
+              <div class="feature-meta"><span>◷ &nbsp;5 MIN</span><span>•</span><span>3 INGREDIENTS</span></div>
+              <button class="button button-light" data-open-recipe="gold-rush">Explore recipe <span>↗</span></button>
+            </div>
+            <div class="feature-index">01 <span>/</span> 06</div>
+          </section>
+
+          <div class="section-heading recipe-heading">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span> THE COLLECTION</p><h2>Find your next favorite</h2></div>
+            <label class="search-box"><span>⌕</span><input id="recipe-search" type="search" placeholder="Search cocktails..." aria-label="Search cocktails"><kbd>⌘ K</kbd></label>
+          </div>
+          <div class="filter-row">
+            <div class="filter-pills" id="category-filters">
+              <button class="filter-pill selected" data-category="All">All recipes <span id="recipe-count">06</span></button>
+              <button class="filter-pill" data-category="Whiskey">Whiskey</button>
+              <button class="filter-pill" data-category="Gin">Gin</button>
+              <button class="filter-pill" data-category="Rum">Rum</button>
+              <button class="filter-pill" data-category="Tequila">Tequila</button>
+            </div>
+            <button class="ingredient-mode" id="ingredient-mode"><span>✳</span> Make with my ingredients <i class="toggle-track"><b></b></i></button>
+          </div>
+          <div class="recipe-grid" id="recipe-grid" aria-live="polite"></div>
+          <div class="empty-state" id="recipe-empty" hidden><span>◌</span><h3>No recipes found</h3><p>Try a different search or category.</p></div>
+        </section>
+
+        <section class="page-section" id="page-mybar">
+          <div class="page-intro-row">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR HOME BAR</p><h1>What's on<br><em>your shelf?</em></h1><p class="intro">Keep track of what you have. We'll find something delicious to make.</p></div>
+            <button class="button button-dark" id="add-ingredient"><span>＋</span> Add bottle</button>
+          </div>
+          <div class="bar-summary">
+            <div><span class="summary-label">IN YOUR BAR</span><strong id="inventory-total">0</strong><span>ingredients</span></div>
+            <div class="summary-divider"></div>
+            <div><span class="summary-label">READY TO MAKE</span><strong id="ready-total">0</strong><span>recipes match</span></div>
+            <div class="bar-tip"><span>✦</span><p>Add ingredients as you stock your bar.<br>Your collection stays saved on this device.</p></div>
+          </div>
+          <div class="bar-columns">
+            <div class="bar-list-wrap">
+              <div class="section-heading compact"><div><p class="eyebrow">YOUR INGREDIENTS</p><h2>On the shelf</h2></div><span class="unit-label">BOTTLES & MIXERS</span></div>
+              <div id="inventory-list" class="inventory-list"></div>
+              <div class="empty-panel" id="inventory-empty" hidden><span>▤</span><h3>Your bar is waiting</h3><p>Add a bottle or mixer to get started.</p><button class="text-button" data-add-ingredient>Add your first ingredient ↗</button></div>
+            </div>
+            <aside class="matches-panel">
+              <p class="eyebrow">MADE FOR YOUR BAR</p>
+              <h3>Ready to pour</h3>
+              <p class="matches-copy">Recipes you can make right now with what you have.</p>
+              <div id="bar-matches" class="bar-matches"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page-section" id="page-saved">
+          <div class="page-intro-row"><div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL COLLECTION</p><h1>Keep the<br><em>good ones close.</em></h1><p class="intro">Your favorite recipes, ready whenever you are—even offline.</p></div></div>
+          <div id="saved-grid" class="recipe-grid"></div>
+          <div class="empty-panel saved-empty" id="saved-empty" hidden><span>♡</span><h3>A space for your favorites</h3><p>Save a recipe and it will be waiting here next time.</p><button class="button button-dark" data-page="discover">Explore recipes <span>↗</span></button></div>
+        </section>
+
+        <section class="page-section" id="page-techniques">
+          <div class="page-intro-row"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE CRAFT</p><h1>Better drinks,<br><em>by design.</em></h1><p class="intro">A few small techniques make a remarkable difference.</p></div></div>
+          <div class="technique-feature"><div class="technique-number">01 / THE FUNDAMENTALS</div><h2>It's all in the balance.</h2><p>A great cocktail brings spirit, sweetness, acidity, and dilution into harmony. Taste as you go; your palate is the most useful tool behind the bar.</p></div>
+          <div class="technique-grid">
+            <article class="technique-card"><span class="tech-icon">↗</span><span class="tech-label">TECHNIQUE 01</span><h3>Shake it up</h3><p>Shake drinks with citrus, juice, cream, or egg. Fill your shaker with ice, seal firmly, and shake hard for 10–12 seconds. The tin should feel frosty.</p><span class="tech-foot">FOR CITRUS & JUICE</span></article>
+            <article class="technique-card"><span class="tech-icon">◉</span><span class="tech-label">TECHNIQUE 02</span><h3>Stir with intention</h3><p>Spirit-forward cocktails stay clear and silky when stirred. Add plenty of ice and stir smoothly for about 20–30 seconds, then strain.</p><span class="tech-foot">FOR SPIRIT-FORWARD DRINKS</span></article>
+            <article class="technique-card"><span class="tech-icon">⌁</span><span class="tech-label">TECHNIQUE 03</span><h3>Mind your dilution</h3><p>Ice isn't just for chilling—it softens and opens a drink. Larger, colder cubes melt more slowly; always start with fresh, solid ice.</p><span class="tech-foot">THE QUIET INGREDIENT</span></article>
+            <article class="technique-card"><span class="tech-icon">✳</span><span class="tech-label">TECHNIQUE 04</span><h3>Wake up the garnish</h3><p>Express citrus oils over the surface by twisting a fresh peel, colored side down. Rub it around the rim, then drop it in or rest it on the edge.</p><span class="tech-foot">FINISH WITH PURPOSE</span></article>
+          </div>
+        </section>
+
+        <footer class="app-footer"><span>✳ &nbsp; MIXOLOGY LAB</span><span>MADE FOR THE MOMENT. SAVED FOR LATER.</span></footer>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="nav-link active" data-page="discover"><span class="nav-icon">⌂</span><small>Discover</small></button>
+      <button class="nav-link" data-page="mybar"><span class="nav-icon">▤</span><small>My bar</small></button>
+      <button class="nav-link" data-page="saved"><span class="nav-icon">♡</span><small>Saved</small></button>
+      <button class="nav-link" data-page="techniques"><span class="nav-icon">✳</span><small>Learn</small></button>
+    </nav>
+
+    <dialog class="recipe-dialog" id="recipe-dialog">
+      <button class="dialog-close" data-close-dialog aria-label="Close recipe">×</button>
+      <div id="recipe-detail"></div>
+    </dialog>
+
+    <dialog class="form-dialog" id="ingredient-dialog">
+      <button class="dialog-close" data-close-dialog aria-label="Close">×</button>
+      <p class="eyebrow"><span class="eyebrow-line"></span> STOCK YOUR BAR</p>
+      <h2>Add an ingredient</h2>
+      <p class="form-intro">Keep your bottle and mixer list up to date.</p>
+      <form id="ingredient-form">
+        <label for="ingredient-name">Ingredient name</label>
+        <input id="ingredient-name" name="name" list="ingredient-options" placeholder="e.g. Bourbon" required maxlength="40">
+        <datalist id="ingredient-options"></datalist>
+        <label for="ingredient-type">Type</label>
+        <select id="ingredient-type" name="type"><option>Spirit</option><option>Liqueur</option><option>Mixer</option><option>Fruit & garnish</option><option>Other</option></select>
+        <label class="photo-upload" for="bottle-photo"><span>＋</span><span><strong>Add a bottle photo</strong><small>Optional · stored on this device</small></span><input id="bottle-photo" type="file" accept="image/*"></label>
+        <div class="form-actions"><button type="button" class="button button-outline" data-close-dialog>Cancel</button><button type="submit" class="button button-dark">Add to my bar <span>↗</span></button></div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
